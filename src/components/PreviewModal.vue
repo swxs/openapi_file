@@ -135,6 +135,7 @@ const categoryLabel = computed(() => {
     image: "图像资料",
     video: "影像资料",
     document: "文书资料",
+    application: "应用资料",
     other: "其他资料",
   };
   return labels[fileCategory.value] || labels.other;
@@ -304,6 +305,12 @@ watch(
     color: #39546a;
     background: #d8e0e3;
     border-color: #8ca0aa;
+  }
+
+  &[data-kind="application"] {
+    color: #5c4458;
+    background: #e4d6df;
+    border-color: #a88b9c;
   }
 }
 
