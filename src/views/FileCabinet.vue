@@ -7,30 +7,8 @@
     @dragleave.prevent="onDragLeave"
     @drop.prevent="onDrop"
   >
-    <header class="masthead">
-      <div class="brand-mark">卷</div>
-      <div class="brand-copy">
-        <span>PRIVATE ARCHIVE / {{ currentDate }}</span>
-        <h1>私人文件柜</h1>
-      </div>
-      <div class="masthead-rule"></div>
-      <div class="identity">
-        <span class="status-dot"></span>
-        <div>
-          <strong>{{ userName }}</strong>
-          <small>已加密连接</small>
-        </div>
-      </div>
-    </header>
-
     <section class="intro">
-      <div>
-        <span class="section-index">ARCHIVE № 04</span>
-        <h2>把重要之物，<br /><em>妥善归档。</em></h2>
-        <p>
-          文件不经过业务服务器，直接写入对象存储。内容指纹用于秒传与完整性核验。
-        </p>
-      </div>
+      <img class="cabinet-logo" :src="logoMark" alt="" />
       <label class="upload-button">
         <input
           type="file"
@@ -273,6 +251,7 @@ import {
   ReloadOutlined,
   SearchOutlined,
 } from "@ant-design/icons-vue";
+import logoMark from "../assets/logo/logo-archive.svg";
 import UploadQueue from "../components/UploadQueue.vue";
 import PreviewModal from "../components/PreviewModal.vue";
 import {
@@ -283,7 +262,6 @@ import {
   listShares,
   revokeShare,
 } from "../api/files";
-import { getTokenInfo } from "../utils/auth";
 import {
   categoryOf,
   extensionOf,
@@ -329,14 +307,6 @@ const shareForm = reactive({
   expires_at: null,
 });
 
-const tokenInfo = getTokenInfo();
-const userName =
-  tokenInfo.name || tokenInfo.username || tokenInfo.email || "私人档案员";
-const currentDate = new Intl.DateTimeFormat("zh-CN", {
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-}).format(new Date());
 const visibleFiles = computed(() =>
   filterAndSortFiles(files.value, {
     category: category.value,
@@ -577,115 +547,21 @@ onMounted(() => {
     @paper;
 }
 
-.masthead {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  min-height: 88px;
-  padding: 0 clamp(24px, 5vw, 78px);
-  color: #f4f0e7;
-  background: @ink;
-  border-bottom: 4px solid @orange;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  color: @ink;
-  font-family: "Noto Serif SC", "SimSun", serif;
-  font-size: 23px;
-  font-weight: 900;
-  background: #d99a57;
-  border-radius: 50%;
-}
-
-.brand-copy {
-  span {
-    color: #99a69f;
-    font-family: "Courier New", monospace;
-    font-size: 9px;
-    letter-spacing: 0.15em;
-  }
-
-  h1 {
-    margin: 1px 0 0;
-    color: inherit;
-    font-family: "Noto Serif SC", "SimSun", serif;
-    font-size: 20px;
-    letter-spacing: 0.16em;
-  }
-}
-
-.masthead-rule {
-  flex: 1;
-  height: 1px;
-  background: #3d4945;
-}
-
-.identity {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  div {
-    display: grid;
-  }
-
-  strong {
-    max-width: 180px;
-    overflow: hidden;
-    font-size: 12px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  small {
-    color: #8f9a95;
-    font-size: 9px;
-  }
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  background: #70a584;
-  border: 2px solid @ink;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px #70a584;
-}
-
 .intro {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 40px;
   max-width: 1420px;
   margin: 0 auto;
-  padding: clamp(58px, 8vw, 112px) clamp(24px, 5vw, 78px) 52px;
+  padding: 28px clamp(24px, 5vw, 78px);
+}
 
-  h2 {
-    margin: 16px 0 20px;
-    font-family: "Noto Serif SC", "SimSun", serif;
-    font-size: clamp(38px, 5.2vw, 72px);
-    font-weight: 800;
-    line-height: 1.06;
-    letter-spacing: -0.04em;
-
-    em {
-      color: @orange;
-      font-style: normal;
-    }
-  }
-
-  p {
-    max-width: 570px;
-    margin: 0;
-    color: #626a65;
-    font-size: 13px;
-    line-height: 1.8;
-  }
+.cabinet-logo {
+  display: block;
+  width: 220px;
+  height: auto;
+  background: transparent;
 }
 
 .section-index {
@@ -1124,11 +1000,6 @@ time,
 }
 
 @media (max-width: 860px) {
-  .masthead-rule,
-  .identity {
-    display: none;
-  }
-
   .intro {
     align-items: stretch;
     flex-direction: column;
