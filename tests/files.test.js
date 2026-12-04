@@ -11,10 +11,15 @@ import {
 
 test("按扩展名识别虚拟分类和预览方式", () => {
   assert.equal(categoryOf({ file_name: "photo.WEBP" }), "image");
+  assert.equal(categoryOf({ file_name: "scan.jfif" }), "image");
   assert.equal(categoryOf({ ext: ".mp4" }), "video");
   assert.equal(categoryOf({ file_name: "report.pdf" }), "document");
+  assert.equal(categoryOf({ file_name: "setup.EXE" }), "application");
+  assert.equal(categoryOf({ ext: ".apk" }), "application");
   assert.equal(categoryOf({ file_name: "archive.zip" }), "other");
+  assert.equal(previewKind({ file_name: "scan.jfif" }), "image");
   assert.equal(previewKind({ file_name: "report.pdf" }), "pdf");
+  assert.equal(previewKind({ file_name: "setup.exe" }), "download");
   assert.equal(previewKind({ file_name: "archive.zip" }), "download");
 });
 

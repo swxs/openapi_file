@@ -1,6 +1,17 @@
 export const FILE_CATEGORIES = {
-  image: new Set(["jpg", "jpeg", "png", "gif", "webp", "bmp", "svg", "avif"]),
+  image: new Set([
+    "jpg",
+    "jpeg",
+    "jfif",
+    "png",
+    "gif",
+    "webp",
+    "bmp",
+    "svg",
+    "avif",
+  ]),
   video: new Set(["mp4", "webm", "mov", "m4v", "avi", "mkv", "ogv"]),
+  application: new Set(["exe", "apk"]),
   document: new Set([
     "pdf",
     "doc",
@@ -47,6 +58,7 @@ export function categoryOf(file) {
   if (FILE_CATEGORIES.image.has(extension)) return "image";
   if (FILE_CATEGORIES.video.has(extension)) return "video";
   if (FILE_CATEGORIES.document.has(extension)) return "document";
+  if (FILE_CATEGORIES.application.has(extension)) return "application";
   return "other";
 }
 
